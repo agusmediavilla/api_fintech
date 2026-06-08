@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "API Fintech",
+    "description": "Colección de endpoints para la actividad API Fintech",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/usuarios"
+          }
+        },
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Agustin\",\n  \"apellido\": \"Mediavilla\",\n  \"email\": \"agustin@test.com\"\n}"
+            },
+            "url": "{{baseUrl}}/usuarios"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Listar cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/cuentas"
+          }
+        },
+        {
+          "name": "Crear cuenta pesos",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"CTA-001\",\n  \"saldo\": 150000,\n  \"tipo\": \"PESOS\",\n  \"usuarioId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/cuentas"
+          }
+        },
+        {
+          "name": "Crear cuenta dólares",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"USD-001\",\n  \"saldo\": 1000,\n  \"tipo\": \"DOLARES\",\n  \"usuarioId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/cuentas"
+          }
+        },
+        {
+          "name": "Buscar cuenta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/cuentas/1"
+          }
+        },
+        {
+          "name": "Actualizar cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"CTA-001-ACT\",\n  \"saldo\": 200000\n}"
+            },
+            "url": "{{baseUrl}}/cuentas/1"
+          }
+        },
+        {
+          "name": "Eliminar cuenta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/cuentas/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dólar",
+      "item": [
+        {
+          "name": "Obtener dólar MEP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dolar/mep"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
